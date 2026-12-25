@@ -1,0 +1,11 @@
+﻿.dart_tool/
+.pub/
+build/
+.vscode/
+.idea/
+android/key.properties
+*.jks
+*.keystore
+android/local.properties
+*.apk
+*.log
