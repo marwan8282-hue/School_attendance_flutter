@@ -106,3 +106,4 @@ Student names can be entered in all three languages.
 ```bash
 flutter pub get
 flutter run
+See [PRIVACY.md](PRIVACY.md) for the full Privacy & Data Policy (English & Arabic).
