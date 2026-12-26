@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../app_controller.dart';
+import '../auto_backup.dart';
 import '../l10n.dart';
 import '../l10n_extra.dart';
 import '../logic.dart';
@@ -56,8 +57,12 @@ Future<void> openFinishRollCallDialog(
           label: Text(trExtra(lang, 'printDailyNow')),
         ),
         FilledButton(
-          onPressed: () {
-            Navigator.of(ctx).pop();
+          onPressed: () async {
+            try {
+              final data = await c.exportBackup();
+              await AutoBackupService.save(data);
+            } catch (_) {}
+            if (ctx.mounted) Navigator.of(ctx).pop();
             if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(trExtra(lang, 'savedRollCall'))),

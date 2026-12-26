@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../app_controller.dart';
 import '../l10n.dart';
+import 'dialog_auto_backup_list.dart';
 
 Future<void> openBackupDialog(
   BuildContext context,
@@ -81,6 +82,16 @@ Future<void> openBackupDialog(
                     );
                   }
                 }
+              },
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.history, color: Colors.teal),
+              title: const Text('Auto-backups (local)'),
+              subtitle: const Text('Saved automatically on Finish Roll Call'),
+              onTap: () {
+                Navigator.of(ctx).pop();
+                showAutoBackupListDialog(context, c, refresh);
               },
             ),
           ],

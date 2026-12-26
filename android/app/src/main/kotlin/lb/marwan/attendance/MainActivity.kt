@@ -1,4 +1,4 @@
-package com.example.attendance_flutter
+package lb.marwan.attendance
 
 import io.flutter.embedding.android.FlutterActivity
 
